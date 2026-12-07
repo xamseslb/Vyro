@@ -1,0 +1,24 @@
+name: Watch simulator smoke test
+on:
+  push:
+    branches: ['codex/watch-validation-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and launch current Watch sources
+        run: bash mobile/scripts/watch-simulator-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watch-simulator-evidence
+          path: /tmp/aeryn-watch-evidence
+          if-no-files-found: warn
+          retention-days: 7

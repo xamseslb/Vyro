@@ -32,7 +32,7 @@ final class PhoneConnection: NSObject, ObservableObject, WCSessionDelegate {
         guard workout.ownerId == ownerId, !transferring.contains(workout.id) else { continue }
         session.transferFile(file, metadata: ["id": workout.id, "ownerId": workout.ownerId])
       }
-      message = pending > 0 ? "Åpne VYRO på iPhone for å fullføre synkroniseringen." : "Alle økter er overført."
+      message = pending > 0 ? "Åpne AERYN på iPhone for å fullføre synkroniseringen." : "Alle økter er overført."
     } catch { message = "Kunne ikke sende øktene. Kopiene er beholdt på klokken." }
   }
   private func apply(_ context: [String: Any]) {

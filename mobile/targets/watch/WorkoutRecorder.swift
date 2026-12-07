@@ -98,7 +98,7 @@ final class WorkoutRecorder: NSObject, ObservableObject, CLLocationManagerDelega
     guard phase == .idle, !recovering else { return }
     guard HKHealthStore.isHealthDataAvailable() else { message = "Helse er ikke tilgjengelig på denne klokken."; return }
     let owner = PhoneConnection.shared.ownerId
-    guard UUID(uuidString: owner) != nil else { message = "Åpne VYRO på iPhone og koble til kontoen under Innstillinger → Apple Watch."; return }
+    guard UUID(uuidString: owner) != nil else { message = "Åpne AERYN på iPhone og koble til kontoen under Innstillinger → Apple Watch."; return }
     phase = .starting; message = ""; requestedSport = sport; requestingOwner = owner
     if location.authorizationStatus == .notDetermined { location.requestWhenInUseAuthorization() }
     else { authorizeAndStart() }
@@ -107,7 +107,7 @@ final class WorkoutRecorder: NSObject, ObservableObject, CLLocationManagerDelega
     guard let sport = requestedSport, let owner = requestingOwner else { return }
     guard location.authorizationStatus == .authorizedWhenInUse || location.authorizationStatus == .authorizedAlways else {
       requestedSport = nil; requestingOwner = nil; phase = .idle
-      message = "Gi VYRO tilgang til posisjon i Innstillinger på klokken for å ta opp en GPS-tur."
+      message = "Gi AERYN tilgang til posisjon i Innstillinger på klokken for å ta opp en GPS-tur."
       return
     }
     requestedSport = nil; requestingOwner = nil
@@ -118,7 +118,7 @@ final class WorkoutRecorder: NSObject, ObservableObject, CLLocationManagerDelega
     health.requestAuthorization(toShare: [workout, energy, travel], read: [heart]) { success, error in
       DispatchQueue.main.async {
         guard success, self.health.authorizationStatus(for: workout) == .sharingAuthorized else {
-          self.phase = .idle; self.message = "Gi VYRO tilgang til treningsøkter i Helse for å starte."; return
+          self.phase = .idle; self.message = "Gi AERYN tilgang til treningsøkter i Helse for å starte."; return
         }
         guard PhoneConnection.shared.ownerId == owner else {
           self.phase = .idle; self.message = "Kontoen er endret. Prøv Start igjen."; return
@@ -188,7 +188,7 @@ final class WorkoutRecorder: NSObject, ObservableObject, CLLocationManagerDelega
   func resume() {
     guard phase == .paused, canResume else { return }
     guard location.authorizationStatus == .authorizedWhenInUse || location.authorizationStatus == .authorizedAlways else {
-      message = "Gi VYRO tilgang til posisjon før du fortsetter."; return
+      message = "Gi AERYN tilgang til posisjon før du fortsetter."; return
     }
     message = ""; wantsRecording = true; phase = .starting; session?.resume()
   }
@@ -222,12 +222,12 @@ final class WorkoutRecorder: NSObject, ObservableObject, CLLocationManagerDelega
     if !save { builder.discardWorkout(); reset(message: "Økten er forkastet."); return }
     builder.endCollection(withEnd: Date()) { success, error in
       guard success else {
-        DispatchQueue.main.async { self.reset(message: "Økten er lagret for VYRO. Apple Helse kunne ikke lagre den.") }
+        DispatchQueue.main.async { self.reset(message: "Økten er lagret for AERYN. Apple Helse kunne ikke lagre den.") }
         return
       }
       builder.finishWorkout { workout, error in
         DispatchQueue.main.async {
-          self.reset(message: workout != nil ? "Økten er lagret. Åpne VYRO på iPhone for å synkronisere." : "Økten er lagret for VYRO. Apple Helse kunne ikke lagre den.")
+          self.reset(message: workout != nil ? "Økten er lagret. Åpne AERYN på iPhone for å synkronisere." : "Økten er lagret for AERYN. Apple Helse kunne ikke lagre den.")
         }
       }
     }

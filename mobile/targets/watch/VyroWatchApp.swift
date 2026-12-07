@@ -32,7 +32,7 @@ private struct WorkoutView: View {
             if phone.ownerId.isEmpty {
               Image(systemName: "applewatch").font(.largeTitle).foregroundStyle(lime)
               Text(word("Koble til iPhone")).font(.headline)
-              Text(word("Åpne VYRO på iPhone, logg inn og velg Innstillinger → Apple Watch.")).font(.footnote)
+              Text(word("Åpne AERYN på iPhone, logg inn og velg Innstillinger → Apple Watch.")).font(.footnote)
             } else {
               Picker(word("Aktivitet"), selection: $sport) {
                 ForEach(["Løping", "Gange", "Sykling", "Fottur", "Fotball"], id: \.self) { Text(word($0)).tag($0) }
@@ -78,7 +78,7 @@ private struct WorkoutView: View {
           if !recorder.message.isEmpty { Text(word(recorder.message)).font(.footnote).foregroundStyle(.secondary) }
         }.padding(.horizontal, 4)
       }
-      .navigationTitle("VYRO")
+      .navigationTitle("AERYN")
       .confirmationDialog(word("Avslutte økten?"), isPresented: $confirmEnd, titleVisibility: .visible) {
         Button(word("Lagre økt")) { recorder.finish(save: true) }
         Button(word("Forkast økt"), role: .destructive) { recorder.finish(save: false) }
@@ -100,9 +100,9 @@ private let watchEnglish: [String: String] = [
   "GPS aktiv": "GPS active",
   "GPS-tilgangen er avslått. Økten er pauset.": "Location access was denied. Workout paused.",
   "Gange": "Walking",
-  "Gi VYRO tilgang til posisjon før du fortsetter.": "Allow location access before resuming.",
-  "Gi VYRO tilgang til posisjon i Innstillinger på klokken for å ta opp en GPS-tur.": "Allow location access in watch Settings to record a GPS workout.",
-  "Gi VYRO tilgang til treningsøkter i Helse for å starte.": "Allow VYRO to access workouts in Health to start.",
+  "Gi AERYN tilgang til posisjon før du fortsetter.": "Allow location access before resuming.",
+  "Gi AERYN tilgang til posisjon i Innstillinger på klokken for å ta opp en GPS-tur.": "Allow location access in watch Settings to record a GPS workout.",
+  "Gi AERYN tilgang til treningsøkter i Helse for å starte.": "Allow AERYN to access workouts in Health to start.",
   "Gjenoppretter …": "Restoring…",
   "Helse er ikke tilgjengelig på denne klokken.": "Health is unavailable on this watch.",
   "Helse kunne ikke starte opptaket. Avslutt og prøv igjen.": "Health could not start recording. Finish and try again.",
@@ -111,7 +111,7 @@ private let watchEnglish: [String: String] = [
   "Kontoen er endret. Prøv Start igjen.": "The account changed. Try starting again.",
   "Kontoen er endret. Økten tilhører kontoen den ble startet med.": "The account changed. This workout belongs to the account that started it.",
   "Kunne ikke lese lagrede økter. Kopiene er beholdt.": "Could not read saved workouts. Your copies are safe.",
-  "Kunne ikke lese økten. Behold appen installert og prøv igjen etter omstart.": "Could not read this workout. Keep VYRO installed and try again after restarting.",
+  "Kunne ikke lese økten. Behold appen installert og prøv igjen etter omstart.": "Could not read this workout. Keep AERYN installed and try again after restarting.",
   "Kunne ikke sende øktene. Kopiene er beholdt på klokken.": "Could not transfer workouts. Copies are still on the watch.",
   "Kunne ikke starte opptaket. Sjekk tillatelser og ledig lagringsplass.": "Could not start recording. Check permissions and available storage.",
   "Lagre økt": "Save workout",
@@ -131,14 +131,14 @@ private let watchEnglish: [String: String] = [
   "Venter på GPS": "Waiting for GPS",
   "Venter på GPS. Distanse legges til når signalet er tilbake.": "Waiting for GPS. Distance resumes when the signal returns.",
   "slag/min": "bpm",
-  "Åpne VYRO på iPhone for å fullføre synkroniseringen.": "Open VYRO on iPhone to finish syncing.",
-  "Åpne VYRO på iPhone og koble til kontoen under Innstillinger → Apple Watch.": "Open VYRO on iPhone and connect your account in Settings → Apple Watch.",
-  "Åpne VYRO på iPhone, logg inn og velg Innstillinger → Apple Watch.": "Open VYRO on iPhone, sign in and go to Settings → Apple Watch.",
+  "Åpne AERYN på iPhone for å fullføre synkroniseringen.": "Open AERYN on iPhone to finish syncing.",
+  "Åpne AERYN på iPhone og koble til kontoen under Innstillinger → Apple Watch.": "Open AERYN on iPhone and connect your account in Settings → Apple Watch.",
+  "Åpne AERYN på iPhone, logg inn og velg Innstillinger → Apple Watch.": "Open AERYN on iPhone, sign in and go to Settings → Apple Watch.",
   "Økten er forkastet.": "Workout discarded.",
   "Økten er gjenopprettet og pauset.": "Workout recovered and paused.",
   "Økten er gjenopprettet. Lagre den før du starter en ny tur.": "Workout recovered. Save it before starting another.",
-  "Økten er lagret for VYRO. Apple Helse kunne ikke lagre den.": "Saved in VYRO. Apple Health could not save the workout.",
+  "Økten er lagret for AERYN. Apple Helse kunne ikke lagre den.": "Saved in AERYN. Apple Health could not save the workout.",
   "Økten er lagret og venter på iPhone.": "Workout saved and waiting for iPhone.",
-  "Økten er lagret. Åpne VYRO på iPhone for å synkronisere.": "Workout saved. Open VYRO on iPhone to sync.",
+  "Økten er lagret. Åpne AERYN på iPhone for å synkronisere.": "Workout saved. Open AERYN on iPhone to sync.",
   "Økten har nådd 24 timer. Avslutt og lagre.": "This workout reached 24 hours. Finish and save it.",
 ]
