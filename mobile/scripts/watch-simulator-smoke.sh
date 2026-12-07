@@ -33,11 +33,7 @@ xcrun simctl io "$DEVICE" screenshot "$OUT/01-unpaired.png"
 # Configure a local simulator account identifier solely to display the start UI.
 # Never start a workout or connect this isolated simulator to production.
 xcrun simctl terminate "$DEVICE" app.vyro.xamse10.watchkitapp
-DATA=$(xcrun simctl get_app_container "$DEVICE" app.vyro.xamse10.watchkitapp data)
-PREF="$DATA/Library/Preferences/app.vyro.xamse10.watchkitapp.plist"
-/usr/libexec/PlistBuddy -c 'Add :vyro.owner string simulator-only-no-backend' "$PREF"
-/usr/libexec/PlistBuddy -c 'Add :vyro.language string nb' "$PREF"
-xcrun simctl launch "$DEVICE" app.vyro.xamse10.watchkitapp | tee -a "$OUT/launch.txt"
+xcrun simctl launch "$DEVICE" app.vyro.xamse10.watchkitapp -vyro.owner simulator-only-no-backend -vyro.language nb | tee -a "$OUT/launch.txt"
 sleep 5
 xcrun simctl io "$DEVICE" screenshot "$OUT/02-start.png"
 echo 'COMPILED_AND_LAUNCHED; physical sensors and paired transport NOT tested' | tee "$OUT/result.txt"
