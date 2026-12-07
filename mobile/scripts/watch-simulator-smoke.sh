@@ -23,7 +23,7 @@ cp mobile/targets/watch/Info.plist "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :WKCompanionAppBundleIdentifier string app.vyro.xamse10' "$APP/Info.plist"
 codesign --force --sign - "$APP"
 xcrun simctl list devices available -j > "$OUT/devices.json"
-DEVICE=$(python3 -c 'import json; d=json.load(open("/tmp/aeryn-watch-evidence/devices.json")); print(next(x["udid"] for k,v in d["devices"].items() if "watchOS" in k for x in v if x.get("isAvailable")))')
+DEVICE=$(python3 -c 'import json; d=json.load(open("/tmp/aeryn-watch-evidence/devices.json")); a=[x for k,v in d["devices"].items() if "watchOS" in k for x in v if x.get("isAvailable")]; print(next((x["udid"] for x in a if "Ultra" in x["name"]),a[0]["udid"]))')
 xcrun simctl boot "$DEVICE"
 xcrun simctl bootstatus "$DEVICE" -b
 xcrun simctl install "$DEVICE" "$APP"
